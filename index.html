@@ -1,1061 +1,246 @@
 <!DOCTYPE html>
-<!-- saved from url=(0032)https://www.willyansouzabrito.com/ -->
-<html lang="pt-br" class="scroll-smooth"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Willyan Souza Brito | Assessoria e Soluções em Crédito</title>
-
-    <link rel="icon" type="image/png" href="assets/logo.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter para o corpo e uma fonte Serif para elegância -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Configuração customizada do Tailwind -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // Ativa o dark mode via classe no HTML
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            gold: '#EAB308', // Amarelo Dourado
-                            bg: '#ffffff',   // Fundo Claro (padrão)
-                            'bg-alt': '#f3f4f6', // Fundo Claro Alternativo (cinza claro)
-                            'dark-bg': '#000000', // Fundo Escuro
-                            'dark-bg-alt': '#191919', // Fundo Escuro Alternativo
-                            green: '#22C55E' // Verde
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Estilos customizados e animações */
-
-        body {
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        
-        /* Tema Claro (padrão) */
-        body {
-            background-color: #ffffff;
-            color: #111827; /* gray-900 */
-        }
-
-        /* Tema Escuro */
-        html.dark body {
-            background-color: #0f0f0f;
-            color: white;
-        }
-
-        /* Animação de Fade In/Out em Loop para o botão principal */
-        @keyframes fadePulse {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.4;
-            }
-        }
-
-        .animate-fade-pulse {
-            animation: fadePulse 2s ease-in-out infinite;
-        }
-
-        /* Estilo para os itens de card no grid (ADAPTADO PARA TEMA CLARO E ESCURO) */
-        .card-grid-item {
-            /* Tema Claro Padrão */
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb; /* Borda cinza clara visível */
-            border-radius: 0.75rem;
-            padding: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* Sombreado super leve */
-        }
-
-        .card-grid-item:hover {
-            border-color: #EAB308; /* Borda dourada no hover */
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Levanta o card */
-            transform: translateY(-2px); /* Efeito 3D sutil */
-        }
-
-        /* Sobrescrita para o Tema Escuro */
-        html.dark .card-grid-item {
-            background: rgb(234 179 8 / 20%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: none; /* Remove a sombra clara no tema escuro */
-        }
-
-        html.dark .card-grid-item:hover {
-            border-color: rgba(234, 179, 8, 0.3);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        /* Esconder barra de rolagem mas manter funcionalidade */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        /* Seleção de texto customizada */
-        ::selection {
-            background: rgba(234, 179, 8, 0.3);
-            color: white;
-        }
-
-        /* card 780 */
-        @keyframes countUp {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .score-number {
-            opacity: 0;
-        }
-
-        .score-number.animated {
-            animation: countUp 0.8s ease-out forwards;
-        }
-
-        /* ===== ANIMAÇÕES DE SCROLL ===== */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-60px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(60px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* Classes para aplicar as animações */
-        .animate-on-scroll {
-            opacity: 0;
-        }
-
-        .animate-on-scroll.visible-fade-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        .animate-on-scroll.visible-fade-left {
-            animation: fadeInLeft 0.8s ease-out forwards;
-        }
-
-        .animate-on-scroll.visible-fade-right {
-            animation: fadeInRight 0.8s ease-out forwards;
-        }
-
-        .animate-on-scroll.visible-scale {
-            animation: scaleIn 0.8s ease-out forwards;
-        }
-
-        /* Efeito de stagger para múltiplos elementos */
-        .animate-on-scroll.stagger-1 {
-            animation-delay: 0.1s;
-        }
-
-        .animate-on-scroll.stagger-2 {
-            animation-delay: 0.2s;
-        }
-
-        .animate-on-scroll.stagger-3 {
-            animation-delay: 0.3s;
-        }
-
-        .animate-on-scroll.stagger-4 {
-            animation-delay: 0.4s;
-        }
-
-        .animate-on-scroll.stagger-5 {
-            animation-delay: 0.5s;
-        }
-
-        .animate-on-scroll.stagger-6 {
-            animation-delay: 0.6s;
-        }
-        /* --- NOVA ANIMAÇÃO DE ENTRADA PELA DIREITA --- */
-        /* --- ANIMAÇÃO SEM CORTE NA CABEÇA --- */
-        @keyframes slideInFromRight {
-            0% {
-                transform: translateX(50%);
-                opacity: 0;
-            }
-            100% {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        /* Variante para mobile e telas menores */
-        @keyframes slideInFromRightMobile {
-            0% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            100% {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        .entrada-especialista {
-            animation-fill-mode: forwards;
-            animation-duration: 1.2s;
-            animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); /* Curva mais suave e profissional */
-        }
-    </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none;appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-8{bottom:2rem}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-6{right:1.5rem}.right-8{right:2rem}.right-full{right:100%}.top-0{top:0px}.top-1\/2{top:50%}.top-4{top:1rem}.z-0{z-index:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-16{margin-bottom:4rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-4{margin-right:1rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/1\]{aspect-ratio:3/1}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-20{height:5rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[600px\]{height:600px}.h-auto{height:auto}.h-full{height:100%}.max-h-\[80vh\]{max-height:80vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[600px\]{width:600px}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[180px\]{max-width:180px}.max-w-\[400px\]{max-width:400px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-default{cursor:default}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-8{column-gap:2rem}.gap-y-4{row-gap:1rem}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-brand-gold\/10{border-color:rgb(234 179 8 / 0.1)}.border-brand-gold\/20{border-color:rgb(234 179 8 / 0.2)}.border-brand-green\/20{border-color:rgb(34 197 94 / 0.2)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.border-white\/70{border-color:rgb(255 255 255 / 0.7)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-white dark:bg-brand-dark-bg{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-white dark:bg-brand-dark-bg-alt{--tw-bg-opacity:1;background-color:rgb(25 25 25 / var(--tw-bg-opacity, 1))}.bg-brand-gold{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-brand-gold\/10{background-color:rgb(234 179 8 / 0.1)}.bg-brand-gold\/5{background-color:rgb(234 179 8 / 0.05)}.bg-brand-green\/10{background-color:rgb(34 197 94 / 0.1)}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.fill-current{fill:currentColor}.fill-none{fill:none}.stroke-current{stroke:currentColor}.stroke-\[1\.5\]{stroke-width:1.5}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-0{padding-bottom:0px}.pb-20{padding-bottom:5rem}.pb-32{padding-bottom:8rem}.pb-8{padding-bottom:2rem}.pt-10{padding-top:2.5rem}.pt-20{padding-top:5rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.align-bottom{vertical-align:bottom}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.tracking-wide{letter-spacing:0.025em}.tracking-widest{letter-spacing:0.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-brand-gold{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-brand-gold\/70{color:rgb(234 179 8 / 0.7)}.text-brand-gold\/80{color:rgb(234 179 8 / 0.8)}.text-brand-gold\/90{color:rgb(234 179 8 / 0.9)}.text-brand-green{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/10{color:rgb(255 255 255 / 0.1)}.text-white\/40{color:rgb(255 255 255 / 0.4)}.text-white\/50{color:rgb(255 255 255 / 0.5)}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/70{color:rgb(255 255 255 / 0.7)}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.opacity-0{opacity:0}.opacity-60{opacity:0.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_-5px_30px_rgba\(234\2c 179\2c 8\2c 0\.3\)\]{--tw-shadow:0 -5px 30px rgba(234,179,8,0.3);--tw-shadow-colored:0 -5px 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(234\2c 179\2c 8\2c 0\.1\)\]{--tw-shadow:0 0 50px rgba(234,179,8,0.1);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_10px_30px_rgba\(234\2c 179\2c 8\2c 0\.3\)\]{--tw-shadow:0 10px 30px rgba(234,179,8,0.3);--tw-shadow-colored:0 10px 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_10px_40px_rgba\(234\2c 179\2c 8\2c 0\.3\)\]{--tw-shadow:0 10px 40px rgba(234,179,8,0.3);--tw-shadow-colored:0 10px 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-brand-gold\/30 *::selection{background-color:rgb(234 179 8 / 0.3)}.selection\:bg-brand-gold\/30::selection{background-color:rgb(234 179 8 / 0.3)}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.05\]:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-brand-gold:hover{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.hover\:border-brand-gold\/20:hover{border-color:rgb(234 179 8 / 0.2)}.hover\:border-brand-gold\/30:hover{border-color:rgb(234 179 8 / 0.3)}.hover\:bg-brand-gold\/90:hover{background-color:rgb(234 179 8 / 0.9)}.hover\:text-brand-gold:hover{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-brand-gold\/10{background-color:rgb(234 179 8 / 0.1)}.group:hover .group-hover\:bg-brand-gold\/20{background-color:rgb(234 179 8 / 0.2)}.group:hover .group-hover\:text-brand-gold{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-brand-gold\/20{color:rgb(234 179 8 / 0.2)}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:gap-7{gap:1.75rem}.md\:px-20{padding-left:5rem;padding-right:5rem}.md\:pb-0{padding-bottom:0px}.md\:pb-10{padding-bottom:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:flex{display:flex}.lg\:contents{display:contents}.lg\:hidden{display:none}.lg\:w-48{width:12rem}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-\[1\.2fr_0\.8fr\]{grid-template-columns:1.2fr 0.8fr}.lg\:grid-cols-\[1\.5fr_1fr_1fr\]{grid-template-columns:1.5fr 1fr 1fr}.lg\:justify-end{justify-content:flex-end}.lg\:gap-24{gap:6rem}.lg\:px-20{padding-left:5rem;padding-right:5rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pb-0{padding-bottom:0px}.lg\:pt-10{padding-top:2.5rem}.lg\:pt-32{padding-top:8rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-lg{font-size:1.125rem;line-height:1.75rem}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:px-32{padding-left:8rem;padding-right:8rem}}</style></head>
-
-<body class="min-h-screen bg-white dark:bg-brand-dark-bg selection:bg-brand-gold/30 pb-20 md:pb-0 transition-colors duration-300 overflow-x-hidden">
-
-    <!-- MENU SUPERIOR (NAVBAR) -->
-    <nav class="fixed w-full bg-white/90 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 py-3 top-0 z-[100] block transition-colors shadow-lg">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32 flex items-center justify-between w-full">
-            
-            <div class="bg-gray-950 dark:bg-transparent p-2 rounded-xl transition-colors shrink-0">
-                <img src="assets/logo.png" alt="Logo" class="h-12 md:h-16 w-auto object-contain dark:drop-shadow-none drop-shadow-md">
-            </div>
-            
-            <button id="theme-toggle" class="p-3 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-800 dark:text-brand-gold hover:bg-gray-200 dark:hover:bg-brand-gold/20 transition-all shrink-0">
-                <svg id="theme-toggle-dark-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                <svg id="theme-toggle-light-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707 .707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-            </button>
-            
-        </div>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willyan Brito — Serviços em Manaus</title>
+<meta name="description" content="Desbloqueio e suporte em celulares, criação de currículo, revisão de texto, formatação, planilhas, suporte administrativo e criação de sites. Atendimento em Manaus e online.">
+<meta property="og:title" content="Willyan Brito — Serviços">
+<meta property="og:description" content="Celulares, currículo, revisão de texto, formatação e suporte administrativo e digital. Manaus e online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://willyansouzabrito.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23d8b36a' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0f14;--surface:#111820;--surface2:#16202b;--text:#f2f4f7;--muted:#a7b3c0;--gold:#d8b36a;--gold2:#b98f45;--line:#22303f;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;letter-spacing:.02em}
+.brand span{color:var(--gold)}
+.menu{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
+.menu a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--gold);color:#14100a;font-weight:600;padding:13px 26px;border-radius:999px;transition:.2s;border:1px solid var(--gold)}
+.btn:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.small{padding:9px 18px;font-size:.92rem}
+.hero{padding:96px 0 78px;text-align:center;background:radial-gradient(720px 360px at 50% -60px,rgba(216,179,106,.16),transparent 70%)}
+.kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:600;margin-bottom:20px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.3rem,6vw,4rem);line-height:1.15;max-width:820px;margin:0 auto 22px}
+h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:1.13rem;max-width:640px;margin:0 auto 36px}
+.hero .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:30px;color:var(--muted);font-size:.92rem}
+section{padding:78px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.7rem,4vw,2.4rem);text-align:center;margin-bottom:14px}
+.sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px;transition:.2s}
+section.alt .card{background:var(--surface2)}
+.card:hover{border-color:var(--gold2);transform:translateY(-3px)}
+.card .num{color:var(--gold);font-family:Georgia,serif;font-size:.95rem;letter-spacing:.14em;margin-bottom:14px}
+.card h3{font-size:1.18rem;margin-bottom:10px;font-weight:600}
+.card p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+.card a{color:var(--gold);font-weight:600;font-size:.95rem}
+.card a:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:center}
+.step{padding:10px 18px}
+.step .n{width:46px;height:46px;border:1px solid var(--gold);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:Georgia,serif;font-size:1.1rem}
+.step h3{margin-bottom:8px;font-size:1.05rem}
+.step p{color:var(--muted);font-size:.96rem}
+.about{max-width:760px;margin:0 auto;text-align:center}
+.about p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+.about strong{color:var(--text);font-weight:600}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-size:1.2rem}
+details[open ] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:.98rem}
+.cta{text-align:center;padding:88px 0;background:radial-gradient(720px 360px at 50% 120%,rgba(216,179,106,.15),transparent 70%)}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 34px}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot a:hover{color:var(--gold)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--green);color:#06280f;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.wa:hover{filter:brightness(1.06)}
+@media(max-width:720px){.menu{display:none}.hero{padding:70px 0 60px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">Willyan <span>Brito</span></a>
+    <nav class="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
+    <a class="btn small" href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20um%20servi%C3%A7o." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</header>
 
-
-    
-    <!-- SEÇÃO HOME (MAIN HERO) -->
-    <section class="relative bg-white dark:bg-black transition-colors min-h-[550px] lg:min-h-[700px] flex items-center overflow-visible"> 
-        
-        <div class="absolute inset-0 z-0 opacity-10 dark:opacity-60 invert dark:invert-0 mix-blend-multiply dark:mix-blend-normal pointer-events-none">
-            <img src="./assets/bg.png" alt="Background" class="w-full h-full object-cover">
-        </div>
-
-        <div class="absolute bottom-0 right-0 z-10 pointer-events-none w-full max-w-full flex justify-end items-end opacity-60 lg:opacity-100">
-            <img src="./assets/men.png" 
-                 alt="Especialista Willyan Souza Brito" 
-                 class="h-auto w-auto max-w-[45%] md:max-w-[50%] lg:max-w-[550px] max-h-[35vh] lg:max-h-[65vh] object-contain block pointer-events-auto entrada-especialista" 
-                 style="animation-name: slideInFromRight;">
-        </div>
-
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32 relative z-20 pt-16 lg:pt-0">
-            <div class="grid lg:grid-cols-2 gap-8 items-center">
-                <div class="space-y-6 lg:space-y-8">
-                    <div class="space-y-4">
-                        <h1 class="text-3xl md:text-5xl font-semibold leading-tight animate-on-scroll visible-fade-left" data-animation="fade-left">
-                            <span class="text-gray-900 dark:text-white">Limpeza de Nome Completa</span>
-                            <span class="text-brand-gold"> e Liberação de Crédito</span>
-                        </h1>
-                        <p class="text-gray-700 dark:text-white/70 text-base lg:text-xl max-w-xl leading-relaxed animate-on-scroll visible-fade-up" data-animation="fade-up">
-                            Regularizamos seu nome no SPC, Serasa, Boa Vista e Bacen com estratégia jurídica segura e acompanhamento completo.
-                        </p>
-                    </div>
-
-                    <ul class="grid grid-cols-1 gap-3">
-                        <li class="flex items-center gap-2 animate-on-scroll stagger-1 visible-fade-left" data-animation="fade-left">
-                            <div class="bg-brand-gold/10 p-1 rounded-md shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 text-brand-gold w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div>
-                            <span class="text-xs md:text-lg font-bold text-gray-900 dark:text-white/90 uppercase tracking-wide">Aumento do Score</span>
-                        </li>
-                        <li class="flex items-center gap-2 animate-on-scroll stagger-2 visible-fade-left" data-animation="fade-left">
-                            <div class="bg-brand-gold/10 p-1 rounded-md shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 text-brand-gold w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div>
-                            <span class="text-xs md:text-lg font-bold text-gray-900 dark:text-white/90 uppercase tracking-wide">Limpa Bacen</span>
-                        </li>
-                        <li class="flex items-center gap-2 animate-on-scroll stagger-3 visible-fade-left" data-animation="fade-left">
-                            <div class="bg-brand-gold/10 p-1 rounded-md shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 text-brand-gold w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div>
-                            <span class="text-xs md:text-lg font-bold text-gray-900 dark:text-white/90 uppercase tracking-wide">Rating Comercial</span>
-                        </li>
-                        <li class="flex items-center gap-2 animate-on-scroll stagger-4 visible-fade-left" data-animation="fade-left">
-                            <div class="bg-brand-gold/10 p-1 rounded-md shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2 text-brand-gold w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div>
-                            <span class="text-xs md:text-lg font-bold text-gray-900 dark:text-white/90 uppercase tracking-wide">Crédito Liberado</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="hidden lg:block"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO PRINCIPAL DE CONTEÚDO -->
-    <div id="inicio" class="container mx-auto px-6 lg:px-20 xl:px-32 pt-20 lg:pt-32">
-        <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-16 items-start">
-
-            <!-- Coluna da Esquerda: Textos e Detalhes -->
-            <div class="space-y-10">
-                <div class="space-y-4">
-                    <h2 class="text-5xl font-extrabold leading-[1.1] tracking-tight animate-on-scroll visible-fade-up" data-animation="fade-up">
-                        <span class="text-brand-gold">Seu Nome Está Negativado?</span><br>
-                        Volte a Ter Crédito Ainda Este Mês.
-                    </h2>
-                    <p class="text-gray-700 dark:text-white/70 text-base lg:text-lg max-w-xl leading-relaxed animate-on-scroll stagger-1" data-animation="fade-left">
-                        Regularizamos seu nome no SPC, Serasa, Boa Vista e Cartórios com estratégia profissional para você voltar a ter crédito aprovado.
-                    </p>
-                </div>
-
-                <!-- Lista de Benefícios -->
-                <div class="flex flex-wrap gap-x-8 gap-y-4">
-                    <div class="flex items-center gap-2 animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock text-brand-gold w-5 h-5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <span class="text-base font-bold">Atendimento imediato</span>
-                    </div>
-                    <div class="flex items-center gap-2 animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap text-brand-gold w-5 h-5"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
-                        <span class="text-base font-bold">Análise rápida do seu CPF</span>
-                    </div>
-                    <div class="flex items-center gap-2 animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" aria-hidden="true" class="lucide lucide-bar-chart-3 text-brand-gold w-5 h-5"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
-                        <span class="text-base font-bold">Aumento de score real</span>
-                    </div>
-                </div>
-
-                <!-- Grid de 4 Cards de Serviços -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-                    <div class="card-grid-item animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 text-brand-gold w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
-                            <span class="font-bold text-lg">Limpeza de Nome Completa</span>
-                        </div>
-                    </div>
-                    <div class="card-grid-item animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up text-brand-gold w-5 h-5"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
-                            <span class="font-bold text-lg">Aumento de Score Rápido</span>
-                        </div>
-                    </div>
-                    <div class="card-grid-item animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield text-brand-gold w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
-                            <span class="font-bold text-lg">Remoção de Restrições no Bacen</span>
-                        </div>
-                    </div>
-                    <div class="card-grid-item animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                        <div class="flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" aria-hidden="true" class="lucide lucide-credit-card text-brand-gold w-5 h-5"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
-                            <span class="font-bold text-lg">Liberação de Crédito e Cartões</span>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="text-gray-500 dark:text-white/40 text-sm italic max-w-md animate-on-scroll visible-fade-up" data-animation="fade-up">
-                    Você pode estar sendo negado em crédito, financiamento ou cartão sem saber que isso tem solução.
-                </p>
-
-                <!-- BOTÃO COM ANIMAÇÃO DE FADE PULSE -->
-                <div class="flex flex-col sm:flex-row items-center gap-8 pt-4 animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <a href="https://wa.me/5592984899955?text=Ol%C3%A1,%20gostaria%20de%20realizar%20a%20an%C3%A1lise%20do%20meu%20CPF/CNPJ." class="animate-fade-pulse bg-brand-gold hover:bg-brand-gold/90 text-black px-8 py-5 rounded-xl font-black text-lg flex items-center gap-3 transition-transform hover:scale-[1.02] shadow-[0_10px_30px_rgba(234,179,8,0.3)] w-full sm:w-auto text-center justify-center uppercase">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-6 h-6"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-                        Fazer Análise do CPF
-                    </a>
-                    <a href="https://wa.me/5592984899955?text=Ol%C3%A1,%20gostaria%20de%20realizar%20a%20an%C3%A1lise%20do%20meu%20CPF/CNPJ." class="flex items-center gap-2 text-gray-600 dark:text-white/80 hover:text-gray-900 dark:hover:text-white font-bold transition-colors group">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-brand-gold group-hover:scale-110 transition-transform">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                        </svg>
-                        Falar com especialista
-                    </a>
-                </div>
-
-                <!-- Indicadores de Confiança -->
-                <div class="space-y-4 pt-4">
-                    <p class="flex items-center gap-2 text-gray-600 dark:text-white/60 text-xs font-bold animate-on-scroll visible-fade-up" data-animation="fade-up">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-4 h-4"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                        <span>Atendimento sigiloso e 100% seguro.</span>
-                    </p>
-                    <div class="flex items-center gap-3 animate-on-scroll visible-fade-up" data-animation="fade-up">
-                        <div class="flex gap-0.5 text-brand-gold">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        </div>
-                        <span class="text-gray-600 dark:text-white/60 text-xs font-medium">
-                            Centenas de clientes atendidos · Resultados comprovados
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-center lg:justify-end lg:pt-10">
-                <div class="bg-white dark:bg-white/5 border border-brand-gold/40 dark:border-brand-gold/20 rounded-2xl p-8 shadow-[0_0_50px_rgba(234,179,8,0.15)] max-w-[400px] w-full animate-on-scroll visible-scale" data-animation="scale">
-                    <div class="text-center mb-8">
-                        <h3 class="text-brand-gold font-bold text-sm tracking-widest uppercase mb-1">Simulação de
-                            Resultado</h3>
-                        <p class="text-gray-500 dark:text-white/40 text-xs">Baseado em casos reais</p>
-                    </div>
-                    <div class="text-center mb-6">
-                        <span id="scoreNumber" class="text-brand-green text-7xl font-extrabold tracking-tighter score-number animated" style="color: rgb(34, 255, 94);">780</span>
-                    </div>
-
-                    <div class="mb-8">
-                        <div class="h-3 bg-gray-200 dark:bg-white/5 rounded-full overflow-hidden relative border border-gray-300 dark:border-white/10">
-                            <div class="progress-bar h-full rounded-full transition-all" style="width: 85%; background-color: rgb(34, 255, 94); box-shadow: rgb(34, 255, 94) 0px 0px 15px; transition: none;"></div>
-                        </div>
-                        <div class="flex justify-between mt-2 text-[10px] font-bold text-gray-500 dark:text-white/40">
-                            <span>300</span>
-                            <span>850</span>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-center mb-6">
-                        <div class="bg-brand-green/10 border border-brand-green/20 px-6 py-2 rounded-full flex items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up text-brand-green w-4 h-4"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
-                            <span id="pointsNumber" class="text-brand-green font-bold text-sm">+360 pontos</span>
-                        </div>
-                    </div>
-                    <div class="text-center space-y-4">
-                        <p class="text-gray-700 dark:text-white/80 text-xs leading-relaxed">
-                            Clientes recuperam em média <span class="font-bold text-gray-900 dark:text-white">+300 pontos</span>
-                        </p>
-                        <div class="flex items-center justify-center gap-2 text-brand-green font-bold text-xs">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
-                            <span>Resultado real possível*</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">Manaus · Atendimento online</div>
+      <h1>Soluções práticas para o seu celular, seus documentos e sua rotina</h1>
+      <p>Desbloqueio e suporte em celulares, currículo, revisão de texto, formatação e suporte administrativo e digital — com atendimento direto, organizado e sem enrolação.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="meta">Segunda a sexta, das 8h às 18h · Resposta pelo WhatsApp</div>
     </div>
+  </div>
 
-    <!-- SEÇÃO: COMO FUNCIONA -->
-    <section class="py-24 bg-brand-bg-alt dark:bg-brand-dark-bg-alt relative mt-20">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32">
-            <div class="text-center mb-20">
-                <div class="w-16 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up"></div>
-                <h2 class="text-4xl lg:text-6xl font-extrabold mb-4 animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">Como <span class="text-brand-gold">Funciona?</span></h2>
-                <p class="text-gray-600 dark:text-white/40 text-lg animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">Nosso processo é
-                    simples, rápido e eficaz.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Passo 01 -->
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-brand-gold/30 transition-all animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <span class="absolute top-4 right-6 text-6xl font-black text-gray-200 dark:text-white/10 select-none group-hover:text-brand-gold/20 transition-colors">01</span>
-                    <div class="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center text-brand-gold mb-8 border border-brand-gold/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" aria-hidden="true" class="lucide lucide-bar-chart-3 w-6 h-6"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold mb-3 leading-tight group-hover:text-brand-gold transition-colors">
-                        Análise completa do seu CPF</h4>
-                    <p class="text-gray-600 dark:text-white/40 text-sm leading-relaxed">Verificamos todas as restrições em seu nome.</p>
-                </div>
-                <!-- Passo 02 -->
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-brand-gold/30 transition-all animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    <span class="absolute top-4 right-6 text-6xl font-black text-gray-200 dark:text-white/10 select-none group-hover:text-brand-gold/20 transition-colors">02</span>
-                    <div class="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center text-brand-gold mb-8 border border-brand-gold/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" aria-hidden="true" class="lucide lucide-credit-card w-6 h-6"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
-                    </div>
-                    <h4 class="text-lg font-bold mb-3 leading-tight group-hover:text-brand-gold transition-colors">
-                        Identificação das restrições</h4>
-                    <p class="text-gray-600 dark:text-white/40 text-sm leading-relaxed">Mapeamos cada pendência e sua origem.</p>
-                </div>
-                <!-- Passo 03 -->
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-brand-gold/30 transition-all animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                    <span class="absolute top-4 right-6 text-6xl font-black text-gray-200 dark:text-white/10 select-none group-hover:text-brand-gold/20 transition-colors">03</span>
-                    <div class="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center text-brand-gold mb-8 border border-brand-gold/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-6 h-6"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold mb-3 leading-tight group-hover:text-brand-gold transition-colors">
-                        Estratégia jurídica personalizada</h4>
-                    <p class="text-gray-600 dark:text-white/40 text-sm leading-relaxed">Montamos um plano sob medida para seu caso.</p>
-                </div>
-                <!-- Passo 04 -->
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-brand-gold/30 transition-all animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                    <span class="absolute top-4 right-6 text-6xl font-black text-gray-200 dark:text-white/10 select-none group-hover:text-brand-gold/20 transition-colors">04</span>
-                    <div class="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center text-brand-gold mb-8 border border-brand-gold/20">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-6 h-6"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold mb-3 leading-tight group-hover:text-brand-gold transition-colors">
-                        Limpeza e recuperação do crédito</h4>
-                    <p class="text-gray-600 dark:text-white/40 text-sm leading-relaxed">Executamos e acompanhamos até o resultado.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: ATENDIMENTO ESPECIALIZADO -->
-    <section class="py-24 bg-white dark:bg-brand-dark-bg">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32">
-            <div class="text-center mb-16">
-                <div class="w-12 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up"></div>
-                <h2 class="text-gray-900 dark:text-white text-4xl lg:text-5xl font-extrabold animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    Atendimento <span class="text-brand-gold">Especializado</span></h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
-                <div class="bg-white/5 border border-white/10 rounded-xl p-6 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-5 h-5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Atendimento
-                        direto com especialista</h4>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-xl p-6 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-5 h-5"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Análise
-                        individual do seu caso</h4>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-xl p-6 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Estratégia
-                        jurídica personalizada</h4>
-                </div>
-                <div class="bg-white/5 border border-white/10 rounded-xl p-6 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap w-5 h-5"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Processo rápido
-                        e transparente</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: SOBRE O ESCRITÓRIO -->
-
-    <!-- SEÇÃO: POR QUE NOS ESCOLHER -->
-    <section class="py-24 bg-white dark:bg-brand-dark-bg">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32 max-w-4xl">
-            <div class="text-center mb-16">
-                <div class="w-12 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up"></div>
-                <h2 class="text-4xl lg:text-5xl font-extrabold animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">Por
-                    Que <span class="text-brand-gold">Nos Escolher?</span></h2>
-            </div>
-            <div class="space-y-4">
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" class="lucide lucide-award w-5 h-5"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
-                    </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">+10 anos de
-                        experiência</span>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-5 h-5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
-                    </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Atendimento
-                        direto com especialista</span>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-5 h-5"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
-                    </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Alto índice
-                        de sucesso em recuperação de crédito</span>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
-                    </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Estratégias
-                        personalizadas para cada cliente</span>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-6 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-5 visible-fade-up" data-animation="fade-up">
-                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-brand-gold border border-white/10 group-hover:bg-brand-gold/10 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" aria-hidden="true" class="lucide lucide-check-circle-2 w-5 h-5"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
-                    </div>
-                    <span class="text-lg font-bold text-gray-900 dark:text-white/90 dark:group-hover:text-white transition-colors">Foco total em
-                        resultado</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: DEPOIMENTOS -->
-    <section class="py-24 bg-brand-bg-alt dark:bg-brand-dark-bg-alt">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32">
-            <div class="text-center mb-16">
-                <div class="w-12 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up"></div>
-                <h2 class="text-4xl lg:text-5xl font-extrabold animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">O
-                    Que Nossos <span class="text-brand-gold">Clientes Dizem</span></h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <div class="flex gap-1 text-brand-gold mb-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                    </div>
-                    <p class="text-gray-700 dark:text-white/80 italic mb-8 leading-relaxed">"Consegui limpar meu nome e voltar a ter
-                        crédito em poucos dias. Recomendo demais!"</p>
-                    <div class="text-gray-500 dark:text-white/40 font-bold text-sm">— Maria S.</div>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    <div class="flex gap-1 text-brand-gold mb-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                    </div>
-                    <p class="text-gray-700 dark:text-white/80 italic mb-8 leading-relaxed">"Atendimento rápido e direto, resolveram meu
-                        problema sem enrolação."</p>
-                    <div class="text-gray-500 dark:text-white/40 font-bold text-sm">— Carlos R.</div>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-2xl p-8 hover:border-brand-gold/20 transition-all group animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                    <div class="flex gap-1 text-brand-gold mb-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-                    </div>
-                    <p class="text-gray-700 dark:text-white/80 italic mb-8 leading-relaxed">"Meu score subiu muito depois do trabalho
-                        deles. Voltei a ter cartão de crédito!"</p>
-                    <div class="text-gray-500 dark:text-white/40 font-bold text-sm">— Ana P.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: OUTRAS ÁREAS -->
-    <section id="areas" class="py-24 bg-white dark:bg-brand-dark-bg border-t border-white/5">
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32">
-            <div class="text-center mb-16">
-                <div class="w-12 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up"></div>
-                <h2 class="text-4xl lg:text-5xl font-extrabold animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    Conexão com <span class="text-brand-gold">Advogados Parceiros</span></h2>
-                <p class="text-gray-600 dark:text-white/60 text-lg mt-6 max-w-2xl mx-auto animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    Direcionamos você aos melhores especialistas em diversas áreas do direito para garantir a segurança da sua causa.
-                </p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="credit-card" aria-hidden="true" class="lucide lucide-credit-card w-5 h-5"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Direito do Consumidor</h4>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" aria-hidden="true" class="lucide lucide-scale w-5 h-5"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Direito Criminal</h4>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart-handshake" aria-hidden="true" class="lucide lucide-heart-handshake w-5 h-5"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Direito de Família</h4>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-5 h-5"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Direito Previdenciário</h4>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-5 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gavel" aria-hidden="true" class="lucide lucide-gavel w-5 h-5"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"></path><path d="m16 16 6-6"></path><path d="m21.5 10.5-8-8"></path><path d="m8 8 6-6"></path><path d="m8.5 7.5 8 8"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Direito do Trabalho</h4>
-                </div>
-                <div class="bg-white/5 border border-white/5 rounded-xl p-5 flex items-center gap-5 hover:border-brand-gold/30 transition-all group cursor-default animate-on-scroll stagger-6 visible-fade-up" data-animation="fade-up">
-                    <div class="w-12 h-12 bg-brand-gold/5 rounded-xl flex items-center justify-center text-brand-gold border border-brand-gold/10 group-hover:bg-brand-gold/20 group-hover:scale-110 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="banknote" aria-hidden="true" class="lucide lucide-banknote w-5 h-5"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-gray-900 dark:text-white/90 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Cobranças</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: CTA FINAL -->
-    <section id="contato" class="py-24 bg-white dark:bg-brand-dark-bg-alt border-t border-gray-200 dark:border-white/5 text-center relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-gold/5 blur-[120px] rounded-full pointer-events-none hidden dark:block">
-        </div>
-        <div class="container mx-auto px-6 lg:px-20 xl:px-32 relative z-10">
-            <div class="w-12 h-1 bg-brand-gold mx-auto mb-8 rounded-full animate-on-scroll visible-fade-up" data-animation="fade-up">
-            </div>
-            <h2 class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">Pare de ser negado. <br><span class="text-brand-gold">Volte a ter crédito
-                    aprovado.</span></h2>
-            <p class="text-gray-600 dark:text-white/60 text-lg lg:text-xl mb-10 max-w-2xl mx-auto leading-relaxed animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">Fale agora com um especialista e descubra como limpar seu nome com segurança.
-            </p>
-            <div class="flex justify-center animate-on-scroll stagger-3 visible-fade-up" data-animation="fade-up">
-                <a href="https://wa.me/5592984899955?text=Ol%C3%A1,%20gostaria%20de%20realizar%20a%20an%C3%A1lise%20do%20meu%20CPF/CNPJ." target="_blank" class="bg-brand-gold hover:bg-brand-gold/90 text-black px-10 py-5 rounded-xl font-black text-lg flex items-center gap-3 transition-all hover:scale-[1.05] shadow-[0_10px_40px_rgba(234,179,8,0.3)] uppercase tracking-tight">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                    Limpar meu nome agora
-                </a>
-            </div>
-            <div class="flex items-center justify-center gap-2 text-gray-600 dark:text-white/40 text-sm mt-8 font-medium animate-on-scroll stagger-4 visible-fade-up" data-animation="fade-up">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-4 h-4"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>Atendimento sigiloso e 100% seguro.</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- RODAPÉ (FOOTER) -->
-    <footer class="bg-brand-bg-alt dark:bg-brand-dark-bg pt-20 pb-32 md:pb-10 border-t border-gray-200 dark:border-white/5">
-        <div class="container mx-auto px-4 md:px-20">
-            <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1fr] gap-12 lg:gap-24 mb-16">
-                <!-- Info e Logo -->
-                <div class="space-y-8">
-                    <div class="w-full lg:w-48">
-                        <div class="bg-gray-950 dark:bg-gray-950 p-2 md:p-3 rounded-xl inline-block">
-                            <img src="./assets/logo.png"
-                                 alt="Logo"
-                                 class="h-16 md:h-20 w-auto object-contain dark:drop-shadow-none drop-shadow-md">
-                        </div>
-                    </div>
-                    <p class="text-gray-700 dark:text-white/80 text-sm leading-relaxed max-w-sm animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up">
-                        <span class="font-bold text-gray-900 dark:text-white">Willyan Souza Brito, CNPJ 64.146.685/0001-61,</span> 
-                        atua com foco em <span class="text-brand-gold font-bold">recuperação de crédito</span> e soluções jurídicas estratégicas,
-                        oferecendo segurança, agilidade e atendimento personalizado.
-                    </p>
-                    <!-- DEPOIS (com SVG nativo - funciona em HTML puro) -->
-                    <a href="https://www.instagram.com/willyanbritodev/" target="_blank" class="w-10 h-10 rounded-full border border-white/70 flex items-center justify-center text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold hover:border-brand-gold transition-all group">
-                        <svg class="w-5 h-5 group-hover:scale-110 transition-transform fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24">
-                            <!-- Câmera/Quadrado arredondado do Instagram -->
-                            <rect x="2" y="2" width="20" height="20" rx="4.5" ry="4.5"></rect>
-                            <!-- Círculo do meio (lente) -->
-                            <circle cx="12" cy="12" r="3.5"></circle>
-                            <!-- Ponto de flash no canto superior direito -->
-                            <circle cx="17.5" cy="6.5" r="1.2"></circle>
-                        </svg>
-                    </a>
-                </div>
-                <!-- Links Úteis -->
-                <div class="grid grid-cols-2 gap-3 md:gap-7 lg:contents">
-                    <div class="space-y-6">
-                        <h3 class="text-gray-900 dark:text-white font-serif font-bold uppercase tracking-widest text-sm animate-on-scroll visible-fade-up" data-animation="fade-up">Links</h3>
-                        <ul class="space-y-4">
-                            <li><a href="https://www.willyansouzabrito.com/#inicio" class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" aria-hidden="true" class="lucide lucide-scale w-3 h-3 text-brand-gold/70"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>Home</a></li>
-                            <li><a href="https://www.willyansouzabrito.com/#sobre" class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" aria-hidden="true" class="lucide lucide-scale w-3 h-3 text-brand-gold/70"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>Sobre Nós</a></li>
-                            <li><a href="https://www.willyansouzabrito.com/#areas" class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scale" aria-hidden="true" class="lucide lucide-scale w-3 h-3 text-brand-gold/70"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>Áreas de Atuação</a></li>
-                            
-                        </ul>
-                    </div>
-                    <!-- Contato Escritório -->
-                    <div class="space-y-6">
-                        <h3 class="text-gray-900 dark:text-white font-serif font-bold uppercase tracking-widest text-sm animate-on-scroll visible-fade-up" data-animation="fade-up">Escritório AM</h3>
-                        <ul class="space-y-4">
-                            <li><a href="https://wa.me/5592994458086?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20jur%C3%ADdicos." class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-4 h-4 text-brand-gold/90"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>(92) 99445-8086</a></li>
-                            <li><a href="mailto:advcabral.asc@gmail.com" class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll stagger-1 visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-4 h-4 text-brand-gold/90"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>advcabral.asc@gmail.com</a></li>
-                            <li>
-                                <div class="flex items-center gap-3 text-gray-600 dark:text-white/70 text-sm group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-4 h-4 text-brand-gold/90"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Manaus – AM
-                                </div>
-                            </li>
-                        </ul>
-                        <h3 class="pt-4 text-gray-900 dark:text-white font-serif font-bold uppercase tracking-widest text-sm animate-on-scroll visible-fade-up" data-animation="fade-up">Escritório RS</h3>
-                        <ul class="space-y-4">
-                            <li><a href="https://wa.me/5554999046458?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20jur%C3%ADdicos." class="flex items-center gap-3 text-gray-600 dark:text-white/70 hover:text-brand-gold dark:hover:text-brand-gold transition-colors text-sm group animate-on-scroll visible-fade-up" data-animation="fade-up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-call" aria-hidden="true" class="lucide lucide-phone-call w-4 h-4 text-brand-gold/90"><path d="M13 2a9 9 0 0 1 9 9"></path><path d="M13 6a5 5 0 0 1 5 5"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>(54) 99904-6458</a></li>
-                                <div class="flex items-center gap-3 text-gray-600 dark:text-white/70 text-sm group animate-on-scroll stagger-2 visible-fade-up" data-animation="fade-up">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-4 h-4 text-brand-gold/90"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Rio Grande do Sul
-                                </div>
-                        </ul>
-                    </div>
-                    
-                </div>
-            </div>
-            <div class="pt-8 border-t border-white/5 text-center">
-                <p class="text-gray-500 dark:text-white/50 text-[10px] md:text-xs tracking-widest font-medium animate-on-scroll visible-fade-up" data-animation="fade-up">© <span id="current-year"></span> Willyan Souza Brito | Assessoria e Soluções em Crédito. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- BOTÃO DE AÇÃO FLUTUANTE (MOBILE) -->
-    <div class="fixed bottom-0 left-0 right-0 z-[60] p-4 md:hidden pointer-events-none">
-        <a href="https://wa.me/5592984899955?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20jur%C3%ADdicos." 
-           target="_blank" rel="noopener noreferrer" 
-           class="pointer-events-auto bg-brand-gold text-black w-full py-4 rounded-xl font-black text-base flex items-center justify-center gap-3 shadow-[0_-5px_30px_rgba(234,179,8,0.3)] active:scale-95 transition-transform uppercase">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle w-5 h-5"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
-            Limpar meu nome agora
-        </a>
+  <section id="servicos">
+    <div class="wrap">
+      <h2>Serviços</h2>
+      <p class="sub">Escolha o que você precisa e chame no WhatsApp. O orçamento é passado antes de qualquer serviço começar.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>Desbloqueio e suporte em celulares</h3>
+          <p>Recuperação de acesso à conta Google, senha de tela esquecida, configuração do aparelho, transferência de dados e orientação de uso. Serviço feito no aparelho do próprio cliente.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Preciso%20de%20ajuda%20com%20meu%20celular." target="_blank" rel="noopener">Pedir ajuda com o celular →</a>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>Criação e revisão de currículo</h3>
+          <p>Currículo organizado, fiel à sua experiência e direcionado para a vaga que você quer. Revisão de currículos prontos e ajuste para portais de emprego.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Quero%20criar%20ou%20revisar%20meu%20curr%C3%ADculo." target="_blank" rel="noopener">Montar meu currículo →</a>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>Revisão de texto e formatação</h3>
+          <p>Correção ortográfica e gramatical, clareza e elegância no texto, e formatação de trabalhos e documentos nas normas pedidas, incluindo ABNT.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Preciso%20de%20revis%C3%A3o%20ou%20formata%C3%A7%C3%A3o%20de%20um%20texto." target="_blank" rel="noopener">Revisar meu texto →</a>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>Planilhas e organização de dados</h3>
+          <p>Planilhas no Excel e no Google Planilhas: controle financeiro, listas, cadastros, relatórios e organização de informações para você enxergar tudo com clareza.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Preciso%20de%20uma%20planilha%20ou%20organizar%20dados." target="_blank" rel="noopener">Organizar meus dados →</a>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>Cadastros, portais e documentos digitais</h3>
+          <p>Ajuda com cadastros em sites e portais, agendamentos, envio de documentos, digitalização e organização de arquivos no Google Drive.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Preciso%20de%20ajuda%20com%20cadastro%20ou%20documento%20digital." target="_blank" rel="noopener">Resolver meu cadastro →</a>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>Suporte administrativo e automação</h3>
+          <p>Organização de rotinas e processos, controle de documentos e prazos, e automação de tarefas repetitivas com ferramentas digitais e inteligência artificial.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Quero%20organizar%20minha%20rotina%20administrativa." target="_blank" rel="noopener">Organizar minha rotina →</a>
+        </article>
+        <article class="card">
+          <div class="num">07</div>
+          <h3>Criação de sites e páginas</h3>
+          <p>Páginas simples, rápidas e bonitas para apresentar seu serviço ou negócio, com botão direto para o seu WhatsApp.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Quero%20um%20site%20para%20meu%20servi%C3%A7o." target="_blank" rel="noopener">Criar meu site →</a>
+        </article>
+        <article class="card">
+          <div class="num">08</div>
+          <h3>Treinamento em ferramentas digitais</h3>
+          <p>Aulas práticas e no seu ritmo: celular, WhatsApp, e-mail, Google Drive, planilhas e as ferramentas que você precisa para o dia a dia e para o trabalho.</p>
+          <a href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Quero%20aprender%20a%20usar%20ferramentas%20digitais." target="_blank" rel="noopener">Quero aprender →</a>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <!-- BOTÃO DE AÇÃO FLUTUANTE (DESKTOP) -->
-    <a href="https://wa.me/5592984899955?text=Ol%C3%A1,%20gostaria%20de%20realizar%20a%20an%C3%A1lise%20do%20meu%20CPF/CNPJ." 
-       target="_blank" rel="noopener noreferrer" 
-       class="hidden md:flex fixed bottom-8 right-8 z-50 bg-brand-gold text-black px-6 py-4 rounded-full shadow-[0_10px_30px_rgba(234,179,8,0.3)] hover:scale-110 transition-all items-center gap-3 group animate-on-scroll" 
-       data-animation="scale">
-        <div class="relative">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="w-7 h-7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-600 rounded-full border-2 border-brand-gold animate-pulse"></span>
+  <section class="alt" id="como-funciona">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="sub">Simples, direto e com tudo combinado antes.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>Você chama no WhatsApp</h3>
+          <p>Conta o que precisa, em texto ou áudio. Se já tiver o arquivo ou o aparelho em mãos, melhor ainda.</p>
         </div>
-        <div class="flex flex-col">
-            <span class="font-black uppercase tracking-tighter text-sm leading-none">Limpar meu nome</span>
-            <span class="text-[10px] font-bold opacity-70 leading-none mt-1">Análise Grátis agora</span>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Recebe o orçamento</h3>
+          <p>Valor e prazo fechados antes de começar, sem surpresa no meio do caminho.</p>
         </div>
-    </a>
-    <!-- SCRIPTS -->
+        <div class="step">
+          <div class="n">3</div>
+          <h3>Serviço entregue e conferido</h3>
+          <p>Você recebe o resultado, confere com calma e só então a gente encerra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Lucide Icons: Biblioteca de ícones leve e moderna -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        // Inicializa todos os ícones da página
-        lucide.createIcons();
-    </script>
+  <section id="sobre">
+    <div class="wrap about">
+      <h2>Sobre</h2>
+      <p class="sub">Quem vai atender você</p>
+      <p>Sou <strong>Willyan Brito</strong>, de Manaus. Trabalho com rotinas administrativas e financeiras desde 2022, com experiência em atendimento ao público, documentos, sistemas e organização de processos.</p>
+      <p>Sou finalista de Letras pela Universidade do Estado do Amazonas (UEA) — daí o cuidado com revisão de texto e formatação — e desenvolvo ferramentas digitais, automações e páginas como esta.</p>
+      <p>Meu jeito de trabalhar é simples: <strong>tudo organizado, combinado antes e conferido na entrega</strong>.</p>
+    </div>
+  </section>
 
-    <!-- SCRIPT DE ANIMAÇÃO DO NÚMERO 780 -->
-    <!-- SCRIPT DE ANIMAÇÃO DO NÚMERO 780 COM BARRA CRESCENDO LINEARMENTE -->
-    <script>
-        // Animação de contagem do número 780 com mudança de cores e barra crescendo
-        function animateCounter(element, start, end, duration) {
-            let startTime = null;
+  <section class="alt" id="duvidas">
+    <div class="wrap">
+      <h2>Dúvidas frequentes</h2>
+      <p class="sub">O que mais perguntam antes de chamar.</p>
+      <div class="faq">
+        <details>
+          <summary>O atendimento é presencial ou online?</summary>
+          <p>Os dois. Currículo, revisão, formatação, planilhas e sites são feitos online, de qualquer lugar. Desbloqueio e suporte em celular são combinados pelo WhatsApp, em Manaus.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Depende do serviço e do tamanho do trabalho. Você chama no WhatsApp, explica o que precisa e recebe o valor fechado antes de qualquer compromisso.</p>
+        </details>
+        <details>
+          <summary>Quais as formas de pagamento?</summary>
+          <p>Pix é a forma mais rápida. Outras formas podem ser combinadas no atendimento, sempre antes do início do serviço.</p>
+        </details>
+        <details>
+          <summary>Você desbloqueia qualquer celular?</summary>
+          <p>O serviço é para o aparelho do próprio cliente, com comprovação de posse quando necessário. Chame no WhatsApp, conte o caso e eu digo com honestidade se dá para resolver.</p>
+        </details>
+        <details>
+          <summary>Qual o horário de atendimento?</summary>
+          <p>Segunda a sexta, das 8h às 18h. Fora desse horário, deixe sua mensagem que respondo assim que voltar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
-            const animation = (currentTime) => {
-                if (startTime === null) startTime = currentTime;
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
+  <div class="cta">
+    <div class="wrap">
+      <h2>Vamos resolver?</h2>
+      <p>Chame no WhatsApp, conte o que você precisa e receba o orçamento sem compromisso.</p>
+      <a class="btn" href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</main>
 
-                const value = Math.floor(start + (end - start) * progress);
-                element.textContent = value;
+<footer>
+  <div class="wrap foot">
+    <div>Willyan Brito · Manaus, AM</div>
+    <div>
+      <a href="https://wa.me/559284899955" target="_blank" rel="noopener">WhatsApp (92) 98489-9955</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:willyanszbrito@gmail.com">willyanszbrito@gmail.com</a>
+    </div>
+  </div>
+</footer>
 
-                // Muda a cor conforme o progresso
-                let color;
-                if (progress < 0.25) {
-                    // 0-25%: Vermelho para Laranja
-                    const localProgress = progress / 0.25;
-                    const r = 255;
-                    const g = Math.floor(165 * localProgress);
-                    const b = 0;
-                    color = `rgb(${r}, ${g}, ${b})`;
-                } else if (progress < 0.5) {
-                    // 25-50%: Laranja para Amarelo
-                    const localProgress = (progress - 0.25) / 0.25;
-                    const r = 255;
-                    const g = Math.floor(165 + (255 - 165) * localProgress);
-                    const b = 0;
-                    color = `rgb(${r}, ${g}, ${b})`;
-                } else if (progress < 0.75) {
-                    // 50-75%: Amarelo para Amarelo-Verde
-                    const localProgress = (progress - 0.5) / 0.25;
-                    const r = Math.floor(255 - (255 - 173) * localProgress);
-                    const g = 255;
-                    const b = 0;
-                    color = `rgb(${r}, ${g}, ${b})`;
-                } else {
-                    // 75-100%: Amarelo-Verde para Verde
-                    const localProgress = (progress - 0.75) / 0.25;
-                    const r = Math.floor(173 - (173 - 34) * localProgress);
-                    const g = 255;
-                    const b = Math.floor(94 * localProgress);
-                    color = `rgb(${r}, ${g}, ${b})`;
-                }
-
-                // Aplica a cor no número
-                element.style.color = color;
-
-                // Aplica a cor e o crescimento na barra de progresso
-                const progressBar = document.querySelector('.progress-bar');
-                if (progressBar) {
-                    // Calcula a largura baseada no progresso (começa em 0%, vai até 85%)
-                    const barWidth = progress * 85;
-                    progressBar.style.width = barWidth + '%';
-                    progressBar.style.backgroundColor = color;
-                    progressBar.style.boxShadow = `0 0 15px ${color}`;
-                    // Remove transition para animação suave
-                    progressBar.style.transition = 'none';
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(animation);
-                }
-            };
-
-            requestAnimationFrame(animation);
-        }
-
-        // Intersection Observer para disparar animação ao scroll
-        const observerScore = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const element = entry.target;
-
-                    // Reset da barra (começa em 0%)
-                    const progressBar = document.querySelector('.progress-bar');
-                    if (progressBar) {
-                        progressBar.style.width = '0%';
-                    }
-
-                    // Adiciona classe de animação
-                    element.classList.add('animated');
-
-                    // Inicia contagem de 300 a 780 em 2.5 segundos
-                    animateCounter(element, 300, 780, 2500);
-
-                    // Desconecta observer para não repetir
-                    observerScore.unobserve(element);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        // Observa o elemento
-        const scoreElement = document.getElementById('scoreNumber');
-        if (scoreElement) {
-            observerScore.observe(scoreElement);
-        }
-    </script>
-    <!-- SCRIPT DE ANIMAÇÕES AO SCROLL -->
-
-    <!-- SCRIPT 2: ANIMAÇÃO DO NÚMERO +360 PONTOS -->
-    <script>
-        function animatePointsCounter(element, start, end, duration) {
-            let startTime = null;
-
-            const animation = (currentTime) => {
-                if (startTime === null) startTime = currentTime;
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-
-                const value = Math.floor(start + (end - start) * progress);
-                element.textContent = '+' + value + ' pontos';
-
-                if (progress < 1) {
-                    requestAnimationFrame(animation);
-                }
-            };
-
-            requestAnimationFrame(animation);
-        }
-
-        const observerPoints = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const element = entry.target;
-                    animatePointsCounter(element, 0, 360, 2500);
-                    observerPoints.unobserve(element);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        const pointsElement = document.getElementById('pointsNumber');
-        if (pointsElement) {
-            observerPoints.observe(pointsElement);
-        }
-    </script>
-    <script>
-
-        // Intersection Observer para disparar animações ao scroll continuamente
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                const animationType = entry.target.dataset.animation;
-                
-                if (entry.isIntersecting) {
-                    // Adiciona a animação quando entra na tela
-                    entry.target.classList.add('visible-' + animationType);
-                } else {
-                    // Remove a animação quando sai da tela (para repetir depois)
-                    entry.target.classList.remove('visible-' + animationType);
-                }
-            });
-        }, observerOptions);
-        
-        // Observa todos os elementos com classe animate-on-scroll
-        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-            observer.observe(el);
-        });
-    </script>
-    <script>
-        // Elementos do botão de tema unificado
-        var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-        var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-        var themeToggleBtn = document.getElementById('theme-toggle');
-
-        // Função para aplicar os ícones corretos com base no tema atual
-        function updateIcons(isDark) {
-            if (isDark) {
-                if(themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
-                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
-            } else {
-                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
-                if(themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
-            }
-        }
-
-        // Verifica a preferência salva ou o padrão do sistema ao carregar
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            updateIcons(true);
-        } else {
-            document.documentElement.classList.remove('dark');
-            updateIcons(false);
-        }
-
-        // Função de troca de tema
-        function toggleTheme() {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-                updateIcons(false);
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-                updateIcons(true);
-            }
-        }
-
-        // Atribui o evento de clique ao botão
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', toggleTheme);
-        }
-
-        // Define o ano atual no rodapé
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>    
+<a class="wa" href="https://wa.me/559284899955?text=Oi%2C%20Willyan!%20Vim%20pelo%20site." target="_blank" rel="noopener">WhatsApp</a>
 </body>
 </html>
